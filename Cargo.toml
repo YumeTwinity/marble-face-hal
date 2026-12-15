@@ -1,0 +1,12 @@
+[package]
+name = "marble-face-hal"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true
+panic = "abort"

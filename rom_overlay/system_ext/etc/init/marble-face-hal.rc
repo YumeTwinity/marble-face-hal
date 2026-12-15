@@ -1,0 +1,11 @@
+on post-fs-data
+    mkdir /data/vendor/face 0770 system system
+    restorecon_recursive /data/vendor/face
+
+service marble_face_hal /system_ext/bin/marble-face-hal
+    class hal
+    user system
+    group system camera graphics drmrpc
+    seclabel u:r:hal_face_oplus:s0
+    interface aidl android.hardware.biometrics.face.IFace/default
+    setenv MARBLE_FACE_LIB_DIR /system_ext/lib64/marble_face
